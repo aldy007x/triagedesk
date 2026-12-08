@@ -40,12 +40,18 @@ def list_issues() -> str:
 
 
 @tool(min_scope="READ_ONLY", idempotent=True)
-def read_issue(issue_id: str) -> str:
-    """Read the full text of one issue report by its id, e.g. ISSUE-101."""
+def read_issue(id: str) -> str:
+    """Read the full text of one issue report.
+
+    Call with id set to the issue id exactly as listed, e.g. id="ISSUE-101".
+    (The parameter is named `id` — not `issue_id` — because that is the name
+    models naturally pass; OpenMinion validates argument names strictly and
+    rejects unknown ones instead of coercing them. See LEARNINGS.md.)
+    """
     store = make_store()
-    issue = store.get_issue(issue_id)
+    issue = store.get_issue(id)
     if issue is None:
-        return f"No issue with id {issue_id!r} exists."
+        return f"No issue with id {id!r} exists."
     return (
         f"# {issue.issue_id}: {issue.title}\n"
         f"Author: {issue.author} · Created: {issue.created}\n\n{issue.body}"
@@ -54,7 +60,7 @@ def read_issue(issue_id: str) -> str:
 
 @tool()
 def record_triage(
-    issue_id: str,
+    id: str,
     category: str,
     priority: str,
     labels: str,
@@ -63,6 +69,8 @@ def record_triage(
 ) -> str:
     """Record the triage decision for one issue in the ledger.
 
+    Call with id set to the issue id exactly as listed, e.g. id="ISSUE-101"
+    (the parameter is named `id`, not `issue_id` — see read_issue).
     category: one of bug, feature, question, docs, other.
     priority: P0 (blocking/outage), P1 (major, workaround hard),
     P2 (real but not urgent), P3 (minor/cosmetic).
@@ -74,7 +82,7 @@ def record_triage(
     label_list = [part.strip() for part in labels.split(",")]
     try:
         record = store.record_triage(
-            issue_id=issue_id,
+            issue_id=id,
             category=category,
             priority=priority,
             labels=label_list,

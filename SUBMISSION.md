@@ -1,6 +1,6 @@
 # Submission pack — Cortensor Hackathon #5
 
-**Status: READY TO SUBMIT (pending demo video + final click by Aldiyawan).**
+**Status: READY — demo video produced; BUIDL submission itself is routed by the parent (not submitted by this session).**
 Deadline: **19 Dec 2026, 14:59 WIB** (DoraHacks event 2418).
 Registered as: musa0611. Project repo: https://github.com/aldy007x/triagedesk
 
@@ -22,17 +22,20 @@ Registered as: musa0611. Project repo: https://github.com/aldy007x/triagedesk
   batch agent needs: custom tools with declared scopes (read-only tools run
   freely; the single write tool is gated by the action policy and an
   approval callback), a durable session that persists across processes,
-  and diagnostics. A second run only processes new issues, and a recall
-  mode shows the same session answering what it triaged earlier.
+  and diagnostics. A second run only processes new issues. The run
+  reported in the repo took three turns in one session on CPU-only
+  hardware, and the notes are honest about what failed along the way —
+  including a recall test the model got wrong (the ledger, not the
+  model's memory, is the reliable record).
 
   Includes 14 model-free tests, a Building Blocks Tested report, and a
   What We Learned note with actionable feedback for the OpenMinion team.
 - **Tech stack:** Python 3.12, OpenMinion 0.1.25, Ollama (Qwen2.5-3B local
   model; any OpenMinion provider works), pytest.
 - **Repo:** https://github.com/aldy007x/triagedesk
-- **Demo video:** TODO — record a 1–5 minute capture of
-  `.venv/bin/python run_demo.py --yes` followed by `--recall`
-  (needs Aldiyawan; see checklist).
+- **Demo video:** `triagedesk-demo.mp4` in the repo root (2:01, narrated,
+  built from the real run's ledger/digest/recall log by the pipeline in
+  `demo-video/tools/`). File only — not uploaded anywhere.
 
 ## Hackathon-repo PR
 
@@ -55,8 +58,10 @@ BUILDING_BLOCKS.md and LEARNINGS.md.
 - [x] Building Blocks Tested note (BUILDING_BLOCKS.md)
 - [x] What We Learned note (LEARNINGS.md)
 - [x] Tests pass (14/14, no model needed)
-- [ ] Demo video, 1–5 minutes (Aldiyawan records or approves a capture)
+- [x] Demo video, 1–5 minutes, narrated (`triagedesk-demo.mp4`, 2:01)
 - [ ] BUIDL submitted on DoraHacks before 19 Dec 2026 14:59 WIB
-- [ ] Hackathon-repo PR opened (if the repo URL has been published)
-- [ ] Optional per brief: fork + star github.com/openminion/openminion
-      from the aldy007x account
+      (parent routes this)
+- [ ] Hackathon-repo PR opened (organizers have not published the repo
+      URL yet — recheck at submit time)
+- [x] Fork + star github.com/openminion/openminion from the aldy007x
+      account (fork `aldy007x/openminion`; star verified)

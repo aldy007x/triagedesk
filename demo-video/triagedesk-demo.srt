@@ -1,0 +1,24 @@
+1
+00:00:00,000 --> 00:00:20,813
+TriageDesk: an OpenMinion agent that triages issues locally — and never writes without approval.
+
+2
+00:00:20,813 --> 00:00:40,581
+Reads run freely. The single write tool is policy-gated: every record_triage went through the approval callback.
+
+3
+00:00:40,581 --> 00:01:03,205
+The actual output: every sample issue recorded exactly once in the ledger, digest rendered from it.
+
+4
+00:01:03,205 --> 00:01:19,780
+The top-priority issue from the real run, with the agent's own classification and next action.
+
+5
+00:01:19,780 --> 00:01:43,693
+Recall test, shown honestly: asked in a new process, the agent wrongly said nothing was triaged. The ledger is the reliable record.
+
+6
+00:01:43,693 --> 00:02:01,000
+TriageDesk — open source, Apache-2.0. Repo: github.com/aldy007x/triagedesk.
+

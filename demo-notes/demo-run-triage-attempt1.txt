@@ -1,0 +1,74 @@
+
+[approval] action=record_triage reason=call_q4swdtmc
+[approval] payload={'id': 'ISSUE-101', 'category': 'bug', 'priority': 'P0', 'labels': 'crash, android, sync', 'summary': 'App crashes on launch after 2.4.0 update (Android 13)'}
+[approval] auto-approved (--yes)
+Traceback (most recent call last):
+  File "/home/hatch/workspace/cortensor-hackathon/.venv/lib/python3.12/site-packages/openminion/services/runtime/ingress/gateway_call.py", line 80, in _run_coro_sync
+    asyncio.get_running_loop()
+RuntimeError: no running event loop
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/hatch/workspace/cortensor-hackathon/.venv/lib/python3.12/site-packages/openminion/modules/runtime/sync.py", line 79, in await_with_cancel
+    return await _await_cancellable(awaitable, cancel_event)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/cortensor-hackathon/.venv/lib/python3.12/site-packages/openminion/modules/runtime/sync.py", line 58, in _await_cancellable
+    await asyncio.wait({task}, timeout=0.05)
+  File "/usr/lib/python3.12/asyncio/tasks.py", line 464, in wait
+    return await _wait(fs, timeout, return_when, loop)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/tasks.py", line 550, in _wait
+    await waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/hatch/workspace/cortensor-hackathon/.venv/lib/python3.12/site-packages/openminion/services/runtime/ingress/execution.py", line 354, in execute_gateway_turn_impl
+    return _run_coro_sync(
+           ^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/cortensor-hackathon/.venv/lib/python3.12/site-packages/openminion/services/runtime/ingress/gateway_call.py", line 90, in _run_coro_sync
+    raise error["exc"]
+  File "/home/hatch/workspace/cortensor-hackathon/.venv/lib/python3.12/site-packages/openminion/services/runtime/ingress/gateway_call.py", line 66, in _runner
+    result["value"] = loop.run_until_complete(build_coro())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/cortensor-hackathon/.venv/lib/python3.12/site-packages/openminion/modules/runtime/sync.py", line 78, in await_with_cancel
+    async with asyncio.timeout(timeout_s):
+  File "/usr/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/hatch/workspace/cortensor-hackathon/run_demo.py", line 119, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/hatch/workspace/cortensor-hackathon/run_demo.py", line 95, in main
+    result = agent.run(
+             ^^^^^^^^^^
+  File "/home/hatch/workspace/cortensor-hackathon/.venv/lib/python3.12/site-packages/openminion/api/agent.py", line 394, in run
+    return self._run_once(
+           ^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/cortensor-hackathon/.venv/lib/python3.12/site-packages/openminion/api/agent.py", line 348, in _run_once
+    raw = runtime.run_turn(
+          ^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/cortensor-hackathon/.venv/lib/python3.12/site-packages/openminion/api/runtime.py", line 147, in run_turn
+    return run_turn_payload(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/cortensor-hackathon/.venv/lib/python3.12/site-packages/openminion/services/runtime/ingress/__init__.py", line 90, in run_turn_payload
+    result = execute_runtime_turn(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/cortensor-hackathon/.venv/lib/python3.12/site-packages/openminion/services/runtime/ingress/__init__.py", line 139, in execute_runtime_turn
+    return _execute_runtime_turn_impl(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/cortensor-hackathon/.venv/lib/python3.12/site-packages/openminion/services/runtime/ingress/execution.py", line 61, in execute_runtime_turn
+    result = execute_gateway_turn_impl(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/cortensor-hackathon/.venv/lib/python3.12/site-packages/openminion/services/runtime/ingress/execution.py", line 384, in execute_gateway_turn_impl
+    raise TurnTimeoutError(
+openminion.services.runtime.ingress.types.TurnTimeoutError: Turn execution timed out after 1800.00 seconds.

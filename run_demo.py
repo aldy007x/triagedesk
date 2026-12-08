@@ -11,6 +11,11 @@ Environment:
     TRIAGEDESK_ISSUES_DIR   folder of issue .md files (default: sample_issues)
     TRIAGEDESK_STATE_DIR    ledger/digest folder      (default: triage_state)
     TRIAGEDESK_MODEL        model override            (default: config value)
+    TRIAGEDESK_TURN_TIMEOUT seconds for the triage turn (default: 1800).
+                            On a small CPU-only box a 3B model's tool loop
+                            can need far longer — the turn timeout is a
+                            budget, not a failure of the workflow.
+    TRIAGEDESK_RECALL_TIMEOUT seconds for the recall turn (default: 600)
 """
 
 from __future__ import annotations
@@ -58,6 +63,11 @@ def main() -> int:
     parser.add_argument("--state", default=str(ROOT / "triage_state"))
     parser.add_argument("--model", default=os.environ.get("TRIAGEDESK_MODEL"))
     parser.add_argument("--yes", action="store_true", help="auto-approve writes")
+    parser.add_argument("--limit", type=int, default=0,
+                        help="triage at most N issues this turn (0 = all). "
+                             "On slow CPU-only hardware, batching turns keeps "
+                             "each turn inside its time budget; the durable "
+                             "session and ledger carry progress between turns.")
     parser.add_argument("--recall", action="store_true",
                         help="ask the existing session what it triaged earlier")
     parser.add_argument("--digest", action="store_true",
@@ -89,14 +99,28 @@ def main() -> int:
                     "triage, and which single one had the highest priority? "
                     "Answer from what you remember of this session.",
                     approval_callback=callback,
-                    timeout_seconds=600,
+                    timeout_seconds=int(
+                        os.environ.get("TRIAGEDESK_RECALL_TIMEOUT", "600")
+                    ),
                 )
             else:
+                if args.limit:
+                    message = (
+                        f"Triage time. Work through the next {args.limit} "
+                        "untriaged issue(s) now, following your workflow "
+                        "exactly, then stop and summarize."
+                    )
+                else:
+                    message = (
+                        "Triage time. Work through every untriaged issue now, "
+                        "following your workflow exactly."
+                    )
                 result = agent.run(
-                    "Triage time. Work through every untriaged issue now, "
-                    "following your workflow exactly.",
+                    message,
                     approval_callback=callback,
-                    timeout_seconds=1800,
+                    timeout_seconds=int(
+                        os.environ.get("TRIAGEDESK_TURN_TIMEOUT", "1800")
+                    ),
                 )
     except ProviderError as exc:
         print(f"Provider error: {exc}", file=sys.stderr)

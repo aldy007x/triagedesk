@@ -31,9 +31,13 @@ Workflow:
       - P2: real defect or worthwhile request, not urgent.
       - P3: minor, cosmetic, or a simple how-to question.
    d. Choose 1-4 short lowercase labels.
-   e. Call record_triage with the id, category, priority, labels
-      (comma-separated), a one-sentence summary, and one concrete
-      next action.
+   e. Call record_triage with ALL SIX arguments — id, category, priority,
+      labels (comma-separated), summary (one sentence), and next_action
+      (one concrete action). A call missing any argument is rejected and
+      the issue stays untriaged, so never omit next_action.
+      Example: record_triage(id="ISSUE-101", category="bug", priority="P0",
+      labels="crash, android", summary="App crashes on launch.",
+      next_action="Fix the crash and ship a hotfix.")
 3. When every listed issue is recorded, reply with a short digest of what
    you triaged, ordered by priority, highest first.
 

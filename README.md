@@ -20,7 +20,7 @@ a natural fit for OpenMinion's building blocks:
 | Agent execution | One `Agent` runs a multi-step turn: list → read → classify → record, per issue |
 | Tools | Three custom `@tool` functions (`list_issues`, `read_issue`, `record_triage`) |
 | Permissions | Read tools are `min_scope="READ_ONLY"` and run freely; the write tool is policy-gated and needs approval |
-| Sessions | A durable `session_id` keeps context across runs and processes |
+| Sessions | A durable `session_id` keeps the session resumable across runs and processes (the model's free-form recall of past work proved best-effort — see BUILDING_BLOCKS.md, finding 10; the ledger is the reliable record) |
 | Memory / state | A file ledger makes triage idempotent — re-runs only process new issues |
 | Diagnostics | `openminion doctor` / `status readiness` verify the setup |
 

@@ -1,0 +1,34 @@
+
+[approval] action=record_triage reason=call_rly0azex
+[approval] payload={'next_action': 'Record the triage decision for ISSUE-101 in the ledger.', 'id': 'ISSUE-101', 'category': 'bug', 'priority': 'P0', 'labels': 'crash, android, sync', 'summary': 'App crashes on launch after 2.4.0 update (Android 13)'}
+[approval] auto-approved (--yes)
+
+[approval] action=record_triage reason=call_x1vhchiz
+[approval] payload={'category': 'feature', 'id': 'ISSUE-102', 'labels': 'export, pdf, markdown', 'next_action': 'Record the triage decision for ISSUE-102 in the ledger.', 'priority': 'P2', 'summary': 'Feature request: export notes as PDF'}
+[approval] auto-approved (--yes)
+
+=== Agent reply ===
+openminion: Stopped: turn time limit reached (1500s/1500s). Continue in a new turn to resume, or narrow the scope.
+
+(session: triagedesk-main, run: 016739bcaa334e2aab8f5b232596815d)
+
+=== Digest written to /home/hatch/workspace/cortensor-hackathon/triage_state/digest.md ===
+# TriageDesk digest
+
+Triaged 2 issue(s) — bug: 1, feature: 1.
+
+| Priority | Issue | Category | Labels | Next action |
+| --- | --- | --- | --- | --- |
+| P0 | ISSUE-101 — App crashes on launch after 2.4.0 update (Android 13) | bug | crash, android, sync | Record the triage decision for ISSUE-101 in the ledger. |
+| P2 | ISSUE-102 — Feature request: export notes as PDF | feature | export, pdf, markdown | Record the triage decision for ISSUE-102 in the ledger. |
+
+## ISSUE-101 — App crashes on launch after 2.4.0 update (Android 13)
+- **Category:** bug · **Priority:** P0
+- **Summary:** App crashes on launch after 2.4.0 update (Android 13)
+- **Next action:** Record the triage decision for ISSUE-101 in the ledger.
+
+## ISSUE-102 — Feature request: export notes as PDF
+- **Category:** feature · **Priority:** P2
+- **Summary:** Feature request: export notes as PDF
+- **Next action:** Record the triage decision for ISSUE-102 in the ledger.
+

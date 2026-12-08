@@ -1,0 +1,72 @@
+[
+  {
+    "issue_id": "ISSUE-101",
+    "title": "App crashes on launch after 2.4.0 update (Android 13)",
+    "category": "bug",
+    "priority": "P0",
+    "labels": [
+      "crash",
+      "android",
+      "sync"
+    ],
+    "summary": "App crashes on launch after 2.4.0 update (Android 13)",
+    "next_action": "Record the triage decision for ISSUE-101 in the ledger.",
+    "triaged_at": "2026-12-08T10:39:28+00:00"
+  },
+  {
+    "issue_id": "ISSUE-102",
+    "title": "Feature request: export notes as PDF",
+    "category": "feature",
+    "priority": "P2",
+    "labels": [
+      "export",
+      "pdf",
+      "markdown"
+    ],
+    "summary": "Feature request: export notes as PDF",
+    "next_action": "Record the triage decision for ISSUE-102 in the ledger.",
+    "triaged_at": "2026-12-08T10:52:17+00:00"
+  },
+  {
+    "issue_id": "ISSUE-103",
+    "title": "How do I change the sync interval?",
+    "category": "other",
+    "priority": "P3",
+    "labels": [
+      "sync",
+      "user-priya",
+      "setting"
+    ],
+    "summary": "User needs to change the sync interval from 15 minutes to hourly or manual.",
+    "next_action": "Issue reviewed and assigned to triage team.",
+    "triaged_at": "2026-12-08T11:25:19+00:00"
+  },
+  {
+    "issue_id": "ISSUE-104",
+    "title": "Typo in onboarding screen 3 (\"recieve\" instead of \"receive\")",
+    "category": "other",
+    "priority": "P3",
+    "labels": [
+      "typo",
+      "onboarding",
+      "english"
+    ],
+    "summary": "Typo in onboarding screen 3 corrected to 'receive'.",
+    "next_action": "Fix the typo in the code",
+    "triaged_at": "2026-12-08T11:51:08+00:00"
+  },
+  {
+    "issue_id": "ISSUE-105",
+    "title": "Search returns duplicate results when a note is in two notebooks",
+    "category": "other",
+    "priority": "P3",
+    "labels": [
+      "search",
+      "duplicates",
+      "notebooks"
+    ],
+    "summary": "Search function returns duplicate results when a note is in multiple notebooks",
+    "next_action": "Fix the search function to return results without duplicates",
+    "triaged_at": "2026-12-08T11:55:07+00:00"
+  }
+]
